@@ -356,6 +356,19 @@ body:has(#intro.active) .shell{width:min(100%,760px)}
 .music-toggle{position:fixed;right:14px;top:14px;z-index:9999;background:#171719e8;color:#fff0cb;border:1px solid #c7a66c;border-radius:24px;padding:9px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px #0005}
 .music-toggle:focus-visible{outline:3px solid #eec46d;outline-offset:3px}
 @media(max-width:500px){.music-toggle{top:8px;right:8px;font-size:12px;padding:7px 10px}}
+
+/* Le citron bleu : une surprise fixe, à découvrir en grattant. */
+.lemon-gift{position:relative;width:min(100%,480px);margin:36px auto 24px;filter:drop-shadow(0 7px 5px #204a6533)}
+.lemon-gift .lemon-card{margin:0;min-height:0;aspect-ratio:1.55;border-radius:0;box-shadow:none;background:#155aaf;
+clip-path:polygon(0% 50%,3% 44%,7% 41%,10% 32%,16% 22%,24% 14%,34% 8%,45% 5%,55% 5%,66% 8%,76% 14%,84% 22%,90% 32%,93% 41%,97% 44%,100% 50%,97% 56%,93% 59%,90% 68%,84% 78%,76% 86%,66% 92%,55% 95%,45% 95%,34% 92%,24% 86%,16% 78%,10% 68%,7% 59%,3% 56%)}
+.lemon-leaf{position:absolute;z-index:2;width:22%;height:13%;right:12%;top:-3%;border:2px solid #244e68;border-radius:100% 0 100% 0;background:#3487a7;transform:rotate(-25deg);pointer-events:none}
+.lemon-leaf:after{content:"";position:absolute;left:8%;top:50%;width:83%;height:1px;background:#a5d8e6;transform:rotate(-8deg)}
+.lemon-card .lemon-ticket{position:absolute;inset:0;display:grid;place-items:center;min-height:0;border:0;border-radius:0;padding:13% 13%;text-align:center;background:radial-gradient(ellipse,#fff5d5 15%,#d1e9fa 80%,#78b8ef)}
+.lemon-ticket .gift-body{width:100%;min-width:0}
+.lemon-ticket h3{font-size:clamp(18px,4.7vw,29px);line-height:1.13;color:#163f73;font-weight:bold;margin:0 0 10px}
+.lemon-ticket .lemon-date{font-size:clamp(15px,3.8vw,22px);line-height:1.2;color:#234d79;font-weight:bold;margin:0 0 6px}
+.lemon-ticket .lemon-provisional{font-size:clamp(12px,3vw,16px);line-height:1.2;color:#355779;margin:0;font-style:italic}
+.lemon-card .scratch-canvas:not([data-ready]){background:#287bce}
 </style>
 </head>
 <body>
@@ -514,12 +527,22 @@ body:has(#intro.active) .shell{width:min(100%,760px)}
     <section class="screen" id="final">
       <div class="inner">
         <div class="kicker" style="color:#8a744d">Trésor découvert</div>
-        <h2>Deux surprises t'attendent !</h2>
+        <h2>Une surprise t'attend !</h2>
         <p>Le mystère est résolu. Voici ce que Gigolette t'a aidée à trouver…</p>
-        <p class="scratch-hint">Gratte les deux cartes avec ton doigt ou ta souris pour découvrir tes surprises !</p>
-        <div class="scratch-card"><div class="gift-ticket"><div class="gift-symbol">♫</div><div class="gift-body"><div class="gift-overline">Première surprise</div><h3>Une soirée open mic</h3><p>À Toulouse · Date et lieu à venir</p><span>✦ Une invitation rien que pour toi ✦</span></div></div><canvas class="scratch-canvas" aria-label="Gratter pour révéler la première surprise"></canvas></div>
-        <div class="scratch-card"><div class="gift-ticket date-ticket"><div class="gift-symbol">♡</div><div class="gift-body"><div class="gift-overline">Deuxième surprise</div><h3>Un bon pour un date</h3><p>Une sortie à découvrir ensemble</p><span>✦ Bon valable pour un joli moment ✦</span></div></div><canvas class="scratch-canvas" aria-label="Gratter pour révéler la deuxième surprise"></canvas></div>
-        <p class="small" style="text-align:center">Les détails seront ajoutés ici avant d'offrir le jeu.</p>
+        <p class="scratch-hint">Gratte le citron bleu avec ton doigt ou ta souris pour découvrir ta surprise !</p>
+        <div class="lemon-gift">
+          <div class="lemon-leaf" aria-hidden="true"></div>
+          <div class="scratch-card lemon-card">
+            <div class="gift-ticket lemon-ticket">
+              <div class="gift-body">
+                <h3>Invitation à l'open mic de Fred</h3>
+                <p class="lemon-date">Le 29 janvier à Toulouse</p>
+                <p class="lemon-provisional">(Date provisoire)</p>
+              </div>
+            </div>
+            <canvas class="scratch-canvas" aria-label="Gratter le citron bleu pour révéler ta surprise"></canvas>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -611,10 +634,18 @@ function initScratchCards(){
   canvas.width=Math.round(rect.width*ratio);canvas.height=Math.round(rect.height*ratio);
   const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);
   const w=rect.width,h=rect.height;
-  const grd=ctx.createLinearGradient(0,0,w,h);grd.addColorStop(0,'#b9bec0');grd.addColorStop(.5,'#e4e5dc');grd.addColorStop(1,'#9ca6a8');ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2;for(let x=-h;x<w+h;x+=15){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();}
-  ctx.textAlign='center';ctx.fillStyle='#4c585a';ctx.font='bold 22px Georgia,serif';ctx.fillText('✦ SURPRISE '+(index+1)+' ✦',w/2,h/2-6);
-  ctx.font='italic 15px Georgia,serif';ctx.fillText('Gratte ici !',w/2,h/2+24);
+  const grd=ctx.createRadialGradient(w*.35,h*.30,4,w*.55,h*.55,w*.65);
+  grd.addColorStop(0,'#79d0ff');grd.addColorStop(.45,'#338de1');grd.addColorStop(1,'#1552a1');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,w,h);
+  // Fine, irregular peel texture.
+  for(let row=0;row<Math.ceil(h/9);row++)for(let col=0;col<Math.ceil(w/10);col++){
+   const x=col*10+((row*13+col*7)%7),y=row*9+((col*11+row*3)%6);
+   ctx.beginPath();ctx.arc(x,y,.8+((row+col)%3)*.22,0,Math.PI*2);
+   ctx.fillStyle=(row+col)%3===0?'#d8f6ff33':'#103f8433';ctx.fill();
+  }
+  ctx.textAlign='center';ctx.fillStyle='#f8fcff';ctx.shadowColor='#164174';ctx.shadowBlur=4;
+  ctx.font='bold '+Math.min(22,w*.065)+'px Georgia,serif';ctx.fillText('✦ SURPRISE ✦',w/2,h/2-6);
+  ctx.font='italic 16px Georgia,serif';ctx.fillText('Gratte ici !',w/2,h/2+24);ctx.shadowBlur=0;
   let down=false,last=null,strokes=0;
   function scratch(e){const r=canvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;ctx.globalCompositeOperation='destination-out';ctx.lineWidth=36;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();if(last)ctx.moveTo(last.x,last.y);else ctx.moveTo(x,y);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.arc(x,y,18,0,Math.PI*2);ctx.fill();last={x,y};strokes++;if(strokes>95){canvas.style.transition='opacity .5s';canvas.style.opacity='0';canvas.style.pointerEvents='none';}}
   canvas.addEventListener('pointerdown',e=>{down=true;last=null;canvas.setPointerCapture(e.pointerId);scratch(e)});
